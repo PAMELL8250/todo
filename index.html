@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Users App</title>
+  <!-- Link to main stylesheet for consistent styling across all pages -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="navbar-logo" href="index.html">User<span>API</span></a>
+    <div class="navbar-links">
+      <a href="index.html">All Users</a>
+      <a href="pages/add.html">+ Add User</a>
+      <!-- This div is dynamically filled by auth.js updateNavbar() function -->
+      <div id="nav-user-area" style="display:flex;align-items:center;gap:8px;margin-left:8px;"></div>
+    </div>
+  </nav>
+  <main class="page">
+    <h1 class="page-title">All Users</h1>
+    <p class="page-sub">Fetched live from API · click Edit or Delete on any card</p>
+
+    <div class="card">
+      <div class="card-title">User List</div>
+      <div id="product-grid">
+        <div class="loader"><span class="spinner"></span> Loading...</div>
+      </div>
+    </div>
+  </main>
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal">
+      <div class="modal-title"> Edit User</div>
+      <!-- Hidden field to store user ID during edit -->
+      <input type="hidden" id="edit-id"/>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Full Name</label>
+          <input type="text" id="edit-name" placeholder="User name"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="edit-email" placeholder="User email"/>
+        </div>
+        <div class="form-group">
+          <label></label>
+          <input type="text" id="edit-category" placeholder="e.g. electronics"/>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <!-- Cancel button closes modal without saving -->
+        <button class="btn btn-gray" onclick="closeModal('edit-modal')">Cancel</button>
+        <!-- Save button triggers submitEdit() to update user data -->
+        <button class="btn btn-green" id="btn-save-edit" onclick="submitEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+  <footer>users-app · index.html · uses js/api.js + js/users.js</footer>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/helpers.js"></script>
+  <script>
+    requireLogin();
+  </script>
+</body>
+</html>
